@@ -1,0 +1,12 @@
+res://scenes/player.tscn
+res://scripts/Player.cs
+res://scripts/Main.cs
+res://scripts/Hud.cs
+res://scripts/GameState.cs
+res://scripts/Enemy.cs
+res://scripts/Coin.cs
+res://scripts/BulletPool.cs
+res://scripts/Bullet.cs
+res://scenes/coin.tscn
+res://scenes/main.tscn
+res://scenes/hud.tscn

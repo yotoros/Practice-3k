@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://n83m3t3sa384"]
+
+[ext_resource type="Script" uid="uid://dx5bv3qvylmgy" path="res://scripts/Hud.cs" id="1_ahhtf"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_ahhtf")
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Счёт: 0"
+
+[node name="MessageLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Practice 3k"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 60.0
+offset_right = 50.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
