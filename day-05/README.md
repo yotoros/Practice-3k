@@ -1,33 +1,46 @@
-# CoinQuest
+# Day 05 — LibGDX и Kotlin
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+Учебный проект **CoinQuest**: небольшая 2D-игра «собери все монеты и не попадись врагу», написанная на LibGDX и Kotlin.
 
-This project was generated with a template that includes Kotlin application launchers and draws the libGDX logo within the application listener.
+## Стек
 
-## Platforms
+- Kotlin, JDK 17
+- LibGDX 1.14 (backend LWJGL3)
+- Gradle (wrapper), IntelliJ IDEA
+- Box2D, Scene2D, AssetManager, TextureAtlas
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## Управление
 
-## Gradle
+| Клавиша | Действие |
+| ------- | -------- |
+| A / D или ← / → | движение |
+| Space | прыжок |
+| Esc | пауза |
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+## Как запустить
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+Нужен установленный JDK 17. В корне папки проекта:
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+```
+gradlew.bat lwjgl3:run
+```
+
+## Структура
+
+- `core/src/main/kotlin/ru/practice/coinquest/` — игровая логика (`CoinQuest`, `Level`, `Player`, `Enemy`, `Hud`, `Assets`, `Constants`, `GameState`)
+- `lwjgl3/` — десктопный лаунчер
+- `assets/images/` — атлас `game.atlas` / `game.png` (регионы `player_idle`, `enemy`, `coin`)
+- `assets/ui/` — стандартный скин LibGDX для Scene2D
+
+## Что применено
+
+- жизненный цикл LibGDX (`create` / `render` / `resize` / `dispose`)
+- `SpriteBatch` и `OrthographicCamera`, мир в метрах
+- загрузка ресурсов через `AssetManager`, упаковка спрайтов в `TextureAtlas`
+- физика Box2D: статические и динамические тела, сенсоры монет, `ContactListener`, фиксированный шаг
+- интерфейс Scene2D: HUD со здоровьем и счётом, кнопка паузы, экран победы и поражения
+- состояния игры через `sealed interface GameState`
+
+## Статус
+
+Основной прототип работает. В планах: анимации игрока, звук, меню паузы, сборка JAR и пакета Construo.
