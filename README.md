@@ -5,7 +5,7 @@
 ## Практические работы
 
 - [Day-01](Day-01/) — Введение в 2D-разработку на Godot
-- Day-02 — Godot и C#
+- [Day-02](Day-02/) — Godot и C#
 - Day-03 — Unreal Engine и C++
 - Day-04 — Разработка на Unreal Engine
 - Day-05 — LibGDX и Kotlin
