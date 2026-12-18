@@ -1,0 +1,11 @@
+game.png
+size:256,128
+format:RGBA8888
+filter:Linear,Linear
+repeat:none
+player_idle
+  bounds:4,4,64,96
+enemy
+  bounds:72,4,64,96
+coin
+  bounds:140,4,32,32
