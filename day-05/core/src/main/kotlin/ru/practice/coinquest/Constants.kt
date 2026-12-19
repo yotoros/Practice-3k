@@ -9,9 +9,9 @@ object Constants {
     const val VELOCITY_ITERATIONS = 6
     const val POSITION_ITERATIONS = 2
 
+    const val GRAVITY = -20f
     const val PLAYER_SPEED = 5f
-    const val JUMP_IMPULSE = 6.5f
-    const val MAX_HEALTH = 3
-    const val TOTAL_COINS = 5
-    const val LEVEL_WIDTH = 40f
+    const val JUMP_SPEED = 10.5f
+    const val BOUNCE_SPEED = 8f
+    const val MAX_HEALTH = 5
 }

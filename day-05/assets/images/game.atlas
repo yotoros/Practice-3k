@@ -1,11 +1,43 @@
 game.png
-size:256,128
+size:2048,1024
 format:RGBA8888
 filter:Linear,Linear
 repeat:none
-player_idle
-  bounds:4,4,64,96
-enemy
-  bounds:72,4,64,96
-coin
-  bounds:140,4,32,32
+bg_clouds
+  bounds:3,329,1280,192
+bg_hills
+  bounds:3,3,1280,320
+bg_sky
+  bounds:1289,3,16,256
+coin_0
+  bounds:143,527,32,32
+coin_1
+  bounds:181,527,32,32
+coin_2
+  bounds:219,527,32,32
+coin_3
+  bounds:257,527,32,32
+enemy_0
+  bounds:1913,329,64,96
+enemy_1
+  bounds:3,527,64,96
+ground
+  bounds:73,527,64,64
+platform
+  bounds:295,527,64,32
+player_idle_0
+  bounds:1423,329,64,96
+player_idle_1
+  bounds:1493,329,64,96
+player_jump
+  bounds:1843,329,64,96
+player_run_0
+  bounds:1563,329,64,96
+player_run_1
+  bounds:1633,329,64,96
+player_run_2
+  bounds:1703,329,64,96
+player_run_3
+  bounds:1773,329,64,96
+sun
+  bounds:1289,329,128,128
