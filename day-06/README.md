@@ -7,3 +7,7 @@
 - Изменение цвета блока с помощью скриптов
 
 Запуск: открыть `RobloxQuest.rbxl` в Roblox Studio, нажать Play.
+
+## Скриншот
+
+![RobloxQuest](RobloxQuest/screenshot/roblacG.PNG)
