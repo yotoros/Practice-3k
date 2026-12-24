@@ -92,7 +92,7 @@ shape = SubResource("spike")
 [node name="Guard" type="CharacterBody2D" parent="Hazards"]
 position = Vector2(380, 180)
 collision_layer = 4
-collision_mask = 0
+collision_mask = 1
 script = ExtResource("EnemyStanding")
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazards/Guard"]
