@@ -27,6 +27,6 @@
 
 ## Запуск
 
-Сборка: скачать [Game2Build.zip](Game2Build.zip), распаковать весь архив и запустить `Day-01.exe`.
+Сборка: скачать [Game2Build.zip](Game2Build.zip), распаковать весь архив и запустить `Day-02.exe`.
 
 Из исходников: открыть `project.godot` в Godot 4.5 .NET, нажать Build, затем F5.
