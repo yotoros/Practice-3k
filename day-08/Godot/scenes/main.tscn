@@ -20,6 +20,8 @@
 
 [ext_resource type="Script" path="res://scripts/HealthSound.cs" id="hsound"]
 
+[ext_resource type="Script" path="res://scripts/Benchmark.cs" id="bench"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(480, 20)
 
@@ -156,6 +158,9 @@ _bulletScene = ExtResource("bullet")
 
 [node name="HealthSound" type="Node" parent="."]
 script = ExtResource("hsound")
+
+[node name="Benchmark" type="Node" parent="."]
+script = ExtResource("bench")
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_mask = 0
