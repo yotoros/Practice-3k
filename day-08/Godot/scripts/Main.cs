@@ -46,6 +46,15 @@ public partial class Main : Node
 		}
 	}
 
+	public override void _ExitTree()
+	{
+		// Отписываемся, чтобы после рестарта подписки не дублировались
+		_player.Hit -= OnPlayerHit;
+		_player.HealthChanged -= OnHealthChanged;
+		_hud.StartPressed -= OnStartPressed;
+		Engine.TimeScale = 1.0;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		_cooldown -= (float)delta;

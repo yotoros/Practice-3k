@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" path="res://assets/spikes.png" id="t_spikes"]
 [ext_resource type="Texture2D" path="res://assets/chest.png" id="t_chest"]
 
+[ext_resource type="Script" path="res://scripts/HealthSound.cs" id="hsound"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(480, 20)
 
@@ -151,6 +153,9 @@ script = ExtResource("BulletPool")
 _bulletScene = ExtResource("bullet")
 
 [node name="Hud" parent="." instance=ExtResource("hud")]
+
+[node name="HealthSound" type="Node" parent="."]
+script = ExtResource("hsound")
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_mask = 0
