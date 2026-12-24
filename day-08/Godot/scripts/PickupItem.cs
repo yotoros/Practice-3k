@@ -11,6 +11,7 @@ public partial class PickupItem : Area2D
 	[Signal] public delegate void CollectedEventHandler(PickupItem item);
 
 	[Export] public ItemType Type = ItemType.Coin;
+	[Export] public int Value = 10;
 
 	private bool _taken;
 

@@ -2,5 +2,7 @@ public enum GameState
 {
 	Menu,
 	Playing,
-	GameOver
+	Paused,
+	Won,
+	Lost
 }

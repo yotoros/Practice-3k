@@ -10,7 +10,7 @@ public partial class Hud : CanvasLayer
 	private Button _startButton;
 	private ColorRect _shade;
 	private ProgressBar _healthBar;
-	private int _score;
+	public int Score { get; private set; }
 
 	public override void _Ready()
 	{
@@ -25,8 +25,8 @@ public partial class Hud : CanvasLayer
 
 	public void AddScore(int amount)
 	{
-		_score += amount;
-		_scoreLabel.Text = $"Счёт: {_score}";
+		Score += amount;
+		_scoreLabel.Text = $"Счёт: {Score}";
 	}
 
 	public void SetHealth(int value) => _healthBar.Value = value;
@@ -45,12 +45,16 @@ public partial class Hud : CanvasLayer
 				_messageLabel.Text = "Practice 3k";
 				_startButton.Text = "Start";
 				break;
-			case GameState.Playing:
-				_score = 0;
-				_scoreLabel.Text = "Счёт: 0";
+			case GameState.Paused:
+				_messageLabel.Text = "Пауза";
+				_startButton.Text = "Continue";
 				break;
-			case GameState.GameOver:
-				_messageLabel.Text = $"Game Over\nСчёт: {_score}";
+			case GameState.Won:
+				_messageLabel.Text = $"Победа!\nСчёт: {Score}";
+				_startButton.Text = "Retry";
+				break;
+			case GameState.Lost:
+				_messageLabel.Text = $"Game Over\nСчёт: {Score}";
 				_startButton.Text = "Retry";
 				break;
 		}

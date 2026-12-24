@@ -5,8 +5,9 @@ public partial class Player : CharacterBody2D
 	[Signal] public delegate void HitEventHandler();
 	[Signal] public delegate void HealthChangedEventHandler(int health);
 
-	public const int MaxHealth = 100;
-	public int Health { get; private set; } = MaxHealth;
+	[Export] public int MaxHealth = 100;
+	[Export] public float ShotCooldown = 0.25f;
+	public int Health { get; private set; } = 100;
 	private float _invulnerable;
 
 	[Export] public float Speed = 300f;
