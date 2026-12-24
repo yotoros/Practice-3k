@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://cofl4ynvnp7du"]
+
+[ext_resource type="Script" path="res://scripts/Main.cs" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="coin"]
+[ext_resource type="PackedScene" path="res://scenes/heart.tscn" id="heart"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="bullet"]
+[ext_resource type="PackedScene" path="res://scenes/walls.tscn" id="walls"]
+[ext_resource type="Script" path="res://scripts/BulletPool.cs" id="BulletPool"]
+[ext_resource type="Script" path="res://scripts/EnemyStanding.cs" id="EnemyStanding"]
+[ext_resource type="Script" path="res://scripts/EnemyPatrol.cs" id="EnemyPatrol"]
+[ext_resource type="Script" path="res://scripts/Spikes.cs" id="Spikes"]
+[ext_resource type="Texture2D" path="res://assets/background.png" id="t_background"]
+[ext_resource type="Texture2D" path="res://assets/guard.png" id="t_guard"]
+[ext_resource type="Texture2D" path="res://assets/bat.png" id="t_bat"]
+[ext_resource type="Texture2D" path="res://assets/spikes.png" id="t_spikes"]
+[ext_resource type="Texture2D" path="res://assets/chest.png" id="t_chest"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(480, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(20, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(20, 720)
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="zone"]
+radius = 34.0
+
+[sub_resource type="RectangleShape2D" id="spike"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="chest"]
+size = Vector2(44, 32)
+
+[sub_resource type="Curve2D" id="path"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 80, 300, 0, 0, 0, 0, 400, 300)
+}
+point_count = 2
+
+[node name="Main" type="Node"]
+script = ExtResource("main")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("t_background")
+centered = false
+
+[node name="TileWalls" parent="." instance=ExtResource("walls")]
+
+[node name="Chest" type="StaticBody2D" parent="."]
+position = Vector2(110, 420)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chest"]
+texture = ExtResource("t_chest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest"]
+shape = SubResource("chest")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spikes1" type="Area2D" parent="Hazards"]
+position = Vector2(370, 480)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("Spikes")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hazards/Spikes1"]
+texture = ExtResource("t_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Spikes1"]
+shape = SubResource("spike")
+
+[node name="Spikes2" type="Area2D" parent="Hazards"]
+position = Vector2(130, 620)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("Spikes")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hazards/Spikes2"]
+texture = ExtResource("t_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Spikes2"]
+shape = SubResource("spike")
+
+[node name="Guard" type="CharacterBody2D" parent="Hazards"]
+position = Vector2(380, 180)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("EnemyStanding")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hazards/Guard"]
+texture = ExtResource("t_guard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Guard"]
+shape = SubResource("body")
+
+[node name="AttackZone" type="Area2D" parent="Hazards/Guard"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Guard/AttackZone"]
+shape = SubResource("zone")
+
+[node name="Path2D" type="Path2D" parent="Hazards"]
+curve = SubResource("path")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Hazards/Path2D"]
+rotates = false
+loop = false
+
+[node name="Patrol" type="CharacterBody2D" parent="Hazards/Path2D/PathFollow2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("EnemyPatrol")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hazards/Path2D/PathFollow2D/Patrol"]
+texture = ExtResource("t_bat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Path2D/PathFollow2D/Patrol"]
+shape = SubResource("body")
+
+[node name="AttackZone" type="Area2D" parent="Hazards/Path2D/PathFollow2D/Patrol"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Path2D/PathFollow2D/Patrol/AttackZone"]
+shape = SubResource("zone")
+
+[node name="Coin" parent="." instance=ExtResource("coin")]
+position = Vector2(240, 600)
+
+[node name="Heart" parent="." instance=ExtResource("heart")]
+position = Vector2(80, 200)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Enemy" parent="." instance=ExtResource("enemy")]
+position = Vector2(240, 80)
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="BulletPool" type="Node2D" parent="."]
+script = ExtResource("BulletPool")
+_bulletScene = ExtResource("bullet")
+
+[node name="Hud" parent="." instance=ExtResource("hud")]
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 730)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-10, 360)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(490, 360)
+shape = SubResource("RectangleShape2D_choun")
