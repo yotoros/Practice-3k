@@ -4,39 +4,57 @@ using System.Collections.Generic;
 public partial class BulletPool : Node2D
 {
 	[Export] private PackedScene _bulletScene;
-	[Export] private int _initialSize = 20;
+	[Export] private int _size = 24;
 
-	private readonly Queue<Bullet> _pool = new();
+	private readonly Queue<Bullet> _free = new();
+
+	public int Size => _size;
+	public int Active => _size - _free.Count;
 
 	public override void _Ready()
 	{
-		for (int i = 0; i < _initialSize; i++)
-			_pool.Enqueue(CreateBullet());
+		for (int i = 0; i < _size; i++)
+		{
+			var bullet = _bulletScene.Instantiate<Bullet>();
+			AddChild(bullet);
+			Sleep(bullet);
+			_free.Enqueue(bullet);
+		}
+		if (!Performance.HasCustomMonitor("game/active_bullets"))
+			Performance.AddCustomMonitor("game/active_bullets", Callable.From(() => Active));
 	}
 
+	public override void _ExitTree()
+	{
+		if (Performance.HasCustomMonitor("game/active_bullets"))
+			Performance.RemoveCustomMonitor("game/active_bullets");
+	}
+
+	// Если свободных пуль нет, выстрел пропускается
 	public Bullet Get(Vector2 pos, Vector2 dir)
 	{
-		var b = _pool.Count > 0 ? _pool.Dequeue() : CreateBullet();
-		b.Reset(pos, dir);
-		b.ProcessMode = ProcessModeEnum.Inherit;
-		b.Show();
-		return b;
+		if (_free.Count == 0)
+			return null;
+		var bullet = _free.Dequeue();
+		bullet.Reset(pos, dir);
+		bullet.ProcessMode = ProcessModeEnum.Inherit;
+		bullet.Show();
+		return bullet;
 	}
 
-	public void Return(Bullet b)
+	public void Return(Bullet bullet)
 	{
-		b.Hide();
-		b.Velocity = Vector2.Zero;
-		b.ProcessMode = ProcessModeEnum.Disabled;
-		_pool.Enqueue(b);
+		if (!bullet.Visible)
+			return;
+		Sleep(bullet);
+		_free.Enqueue(bullet);
 	}
 
-	private Bullet CreateBullet()
+	private static void Sleep(Bullet bullet)
 	{
-		var b = _bulletScene.Instantiate<Bullet>();
-		b.Hide();
-		b.ProcessMode = ProcessModeEnum.Disabled;
-		AddChild(b);
-		return b;
+		bullet.Hide();
+		bullet.Velocity = Vector2.Zero;
+		bullet.Position = new Vector2(-100, -100);
+		bullet.ProcessMode = ProcessModeEnum.Disabled;
 	}
 }
