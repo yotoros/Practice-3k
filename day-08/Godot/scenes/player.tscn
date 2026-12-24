@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://d30p64o1b468k" path="res://assets/ghost_idle.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://d0d8kyh1yac1" path="res://assets/ghost_run.png" id="3_dqkch"]
 
+[ext_resource type="Script" path="res://scripts/FollowCamera.cs" id="cam"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_qhqgy")
 region = Rect2(0, 0, 256, 256)
@@ -91,8 +93,9 @@ scale = Vector2(1.005, 1)
 shape = SubResource("RectangleShape2D_dqkch")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.2, 1.2)
 limit_left = 0
 limit_top = 0
 limit_right = 480
 limit_bottom = 720
-position_smoothing_enabled = true
+script = ExtResource("cam")
