@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=2 format=3 uid="uid://bk3o0iapa5470"]
 
-[ext_resource type="Script" path="res://scripts/network_manager.gd" id="1"]
+[ext_resource type="Script" uid="uid://b37kwj1m6f3wa" path="res://scripts/network_manager.gd" id="1"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1")
