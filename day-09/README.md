@@ -4,28 +4,42 @@ Unreal Engine (лабораторная 3) в мой вариант практи
 
 ## Лабораторная 1. Roblox: RemoteEvent с проверкой на сервере
 
-Код в папке [Roblox](Roblox/). Клиент только просит дэш (Q), сервер проверяет персонажа, здоровье, отсутствие аргументов, положение на земле и кулдаун 1 с для каждого `UserId`. Клавиша G отправляет поддельный аргумент, сервер должен его отклонить.
+Код находится в папке [Roblox](Roblox/).
+
+Клиент отправляет запрос на дэш клавишей Q. Сервер проверяет персонажа, здоровье, положение на земле и кулдаун. Клавиша G отправляет поддельный аргумент для проверки серверной валидации.
 
 ![Roblox Output](screenshots/roblox.png)
 
 ## Лабораторная 2. Godot: два игрока по локальной сети
 
-Проект в папке [Godot](Godot/) (Godot 4.5, GDScript).
+Проект находится в папке [Godot](Godot/). Используется Godot 4.5 и GDScript.
 
-- `network_manager.gd`: `host_game()`, `join_game(ip)` на `ENetMultiplayerPeer`; игроков спавнит и удаляет сервер
-- `MultiplayerSpawner` и `MultiplayerSynchronizer` (позиция), authority у клиента-владельца
-- Прыжок через `@rpc("any_peer", "call_local", "reliable")` с проверкой отправителя
+- `network_manager.gd` — создание сервера и подключение клиента через ENet.
+- `MultiplayerSpawner` — создание и удаление игроков.
+- `MultiplayerSynchronizer` — синхронизация положения игроков.
+- RPC — передача прыжка с проверкой отправителя.
 
-Запуск: в двух копиях игры нажать Host и Join (или первую запустить с аргументом `-- --server`). Движение — стрелки, прыжок — Space. Порт 7777.
+Для проверки запускаются две копии игры: одна создаёт сервер, вторая подключается к нему. Порт — 7777.
 
 ![Два игрока](screenshots/lan.png)
 
+**Windows-сборка:** [Build09.zip](Godot/Build09/Build09.zip).
+
 ## Лабораторная 4. Git
 
-Ветка `feature/network`, конфликт в `Godot/config/settings.cfg`, `.gitignore`, Git LFS для PNG, Pull Request, тег `v0.9.0` и Release со сборкой.
+- Создана ветка `feature/network`.
+- Изменения в `settings.cfg` привели к конфликту слияния. Конфликт разрешён вручную.
+- Настроен `.gitignore`, проверена работа Git LFS.
+- Создан и объединён Pull Request: [Feature/network](https://github.com/yotoros/Practice-3k/pull/1).
+- Создан тег `v0.9.0`.
 
-![Конфликт](screenshots/conflict.png)
-![check-ignore и LFS](screenshots/git.png)
-![Pull Request](screenshots/pr.png)
+![Проверка Git и Git LFS](screenshots/git.png)
 
-Для клонирования нужен Git LFS: `git lfs install`, затем `git lfs pull`.
+![Объединённый Pull Request](screenshots/pr.png)
+
+Для клонирования проекта требуется Git LFS:
+
+```bash
+git lfs install
+git lfs pull
+```
